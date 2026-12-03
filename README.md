@@ -73,6 +73,50 @@ when testing a locally linked checkout; published installs use Flex UX discovery
 Mastheads is the initial consumer. FF's RappNews composer informed the interaction;
 FF has not been migrated to this template.
 
+## Optional Deep Chat component
+
+For a chat page with Markdown replies and inline citations, render the Symfony UX Twig
+component and supply a **same-origin JSON endpoint**. In an AssetMapper app, install
+`symfony/ux-twig-component` and `symfony/stimulus-bundle` and start Stimulus through the
+app entrypoint. Symfony Flex registers the lazy controller and the pinned Deep Chat 2.5.1
+import. The browser downloads Deep Chat when the component appears on a page.
+
+```twig
+<twig:survos:deep_chat
+    :url="path('app_ask', {thread: thread.id})"
+    :csrfToken="csrf_token('ask-' ~ thread.id)"
+    :history="messages"
+    placeholder="Ask about this collection…"
+    :maxLength="2000"
+    aria-label="Ask the collection"
+/>
+```
+
+Only `url` and `csrfToken` are required. Pass saved turns in display order as
+`[{role: 'user', text: '…'}, {role: 'ai', text: '…'}]`. The initial history defaults
+to an empty list. Standard HTML attributes such as `id`, `class` and `aria-label`
+apply to the chat element.
+
+| When | HTTP contract |
+| --- | --- |
+| User sends a question | The widget POSTs JSON `{"messages":[{"role":"user","text":"…"}]}` with the `X-CSRF-TOKEN` header and same-origin credentials. Only the new message is sent. |
+| App answers | Return JSON such as `{"text":"See [the catalog record](/records/42)."}`. The component renders Markdown links. |
+| App rejects the request | Return an appropriate HTTP status and JSON such as `{"error":"That question is too long."}`. The widget displays the message and accepts another question. |
+
+The host authorizes access to the thread, validates the CSRF header and question length,
+loads its conversation context, and saves the turn. The endpoint can use Elasticsearch
+vector search, SQL, an agent with tools, or answer directly. For model output use `text`;
+reserve Deep Chat's `html` field for trusted markup rendered by the app, including in
+restored history. The bundle's form-based voice controls target an ordinary input and form.
+
+For a locally linked bundle, or an upgrade where Flex has yet to synchronize the assets,
+add `"deep-chat": {"enabled": true, "fetch": "lazy"}` under
+`controllers["@survos/ai-chat-bundle"]` in `assets/controllers.json`, then run:
+
+```bash
+php bin/console importmap:require 'deep-chat/dist/deepChat.bundle.js@2.5.1'
+```
+
 ## Voice conversations and source links
 
 The bundle now extends `AbstractUxBundle`. The optional `voice` controller wraps

@@ -4,8 +4,19 @@
   "peerDependencies": {
     "@hotwired/stimulus": "^3.2.2"
   },
+  "dependencies": {
+    "deep-chat": "2.5.1"
+  },
   "symfony": {
+    "importmap": {
+      "deep-chat/dist/deepChat.bundle.js": "2.5.1"
+    },
     "controllers": {
+      "deep-chat": {
+        "main": "src/controllers/deep_chat_controller.js",
+        "fetch": "lazy",
+        "enabled": true
+      },
       "chat": {
         "main": "src/controllers/chat_controller.js",
         "fetch": "eager",

@@ -1,0 +1,10 @@
+{% set controller = survos_stimulus('ai-chat-bundle', 'deep-chat') %}
+<deep-chat
+    {{ attributes.defaults(stimulus_controller(controller)).defaults({'aria-label': 'Conversation'}) }}
+    connect="{{ {url: url, method: 'POST', credentials: 'same-origin', headers: {'X-CSRF-TOKEN': csrfToken}}|json_encode }}"
+    history="{{ history|json_encode }}"
+    requestBodyLimits='{"maxMessages":1}'
+    textInput="{{ {placeholder: {text: placeholder}, characterLimit: maxLength}|json_encode }}"
+    remarkable='{"html":false,"linkify":false}'
+    errorMessages='{"displayServiceErrorMessages":true}'
+></deep-chat>
