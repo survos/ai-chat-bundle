@@ -73,6 +73,24 @@ when testing a locally linked checkout; published installs use Flex UX discovery
 Mastheads is the initial consumer. FF's RappNews composer informed the interaction;
 FF has not been migrated to this template.
 
+## Homepage question form
+
+Use `survos:chat_question` to post a first question to an app’s existing conversation.
+It submits the fields `question` and `_token` as a regular HTML form, including when JavaScript is disabled.
+The app validates the token, applies its limits and chooses where to display the answer.
+Install Symfony UX Twig Component and StimulusBundle to render the form.
+The shared `chat` Stimulus controller adds a pending message and prevents duplicate submissions.
+
+```twig
+<twig:survos:chat_question :url="path('app_newspaper_chat_send')"
+    :csrfToken="csrf_token('newspaper_chat')" label="Ask the librarian"
+    placeholder="Where can I read the Rappahannock News?" />
+```
+
+Use `maxLength` to match the endpoint’s limit (default 2000), `note` for a notice below the input,
+and `inputId` to distinguish forms when rendering more than one on a page.
+The optional `fields` block accepts app-specific hidden inputs and the `button` block customizes the submit label.
+
 ## Optional Deep Chat component
 
 For a chat page with Markdown replies and inline citations, render the Symfony UX Twig

@@ -1,0 +1,21 @@
+{% set controller = survos_stimulus('ai-chat-bundle', 'chat') %}
+<section {{ attributes.defaults({class: 'card mb-4', 'aria-labelledby': inputId ~ '-title'}) }}>
+    <div class="card-body">
+        <h2 id="{{ inputId }}-title" class="mb-3"><label for="{{ inputId }}">{{ label }}</label></h2>
+        <form method="post" action="{{ url }}" {{ stimulus_controller(controller) }}
+              {{ stimulus_action(controller, 'send', 'submit')|stimulus_action(controller, 'restore', 'pageshow@window') }}>
+            <input type="hidden" name="_token" value="{{ csrfToken }}">
+            {% block fields %}{% endblock %}
+            <div class="d-flex flex-column flex-sm-row gap-2">
+                <input type="text" id="{{ inputId }}" name="question" class="form-control form-control-lg rounded-pill"
+                       placeholder="{{ placeholder }}" maxlength="{{ maxLength }}" required {{ stimulus_target(controller, 'question') }}
+                       {% if note %}aria-describedby="{{ inputId }}-note"{% endif %}>
+                <button type="submit" class="btn btn-primary btn-lg rounded-pill px-4" {{ stimulus_target(controller, 'submit') }}>
+                    {% block button %}Ask{% endblock %}
+                </button>
+            </div>
+            <div role="status" class="small text-secondary" {{ stimulus_target(controller, 'status') }}></div>
+            {% if note %}<p id="{{ inputId }}-note" class="small text-secondary mt-2 mb-0">{{ note }}</p>{% endif %}
+        </form>
+    </div>
+</section>

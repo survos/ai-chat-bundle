@@ -25,7 +25,7 @@
         "symfony/ai-agent": "^1.0.0-beta1"
     },
     "suggest": {
-        "symfony/ux-twig-component": "Renders the optional survos:deep_chat component.",
+        "symfony/ux-twig-component": "Renders the optional survos:chat_question and survos:deep_chat components.",
         "symfony/stimulus-bundle": "Loads the browser chat controllers."
     },
     "require-dev": {
